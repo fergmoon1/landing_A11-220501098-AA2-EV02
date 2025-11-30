@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecciones Aprendidas - Verificación de Software</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Portada */
+        .cover-page {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .cover-page h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover-page h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .cover-page .project-info {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            max-width: 600px;
+        }
+        
+        .cover-page .project-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .cover-page .project-info p {
+            margin: 8px 0;
+        }
+        
+        /* Secciones generales */
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .subsection-title {
+            color: var(--dark);
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+        }
+        
+        /* Tarjetas de contenido */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .card p {
+            margin-bottom: 10px;
+        }
+        
+        /* Elementos de lista */
+        .lesson-list {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .lesson-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid var(--success);
+            border-radius: 4px;
+        }
+        
+        .lesson-list li.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .lesson-list li.important {
+            border-left-color: var(--accent);
+        }
+        
+        /* Tablas */
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Elementos destacados */
+        .highlight-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .key-point {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cover-page h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cover-page h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portada -->
+    <section class="cover-page">
+        <h1>Lecciones Aprendidas</h1>
+        <h2>Proceso de Verificación de Software</h2>
+        
+        <div class="project-info">
+            <h3>GA11-220501098-AA2-EV02</h3>
+            <p><strong>Evidencia:</strong> Informe de experiencias aprendidas</p>
+            <p><strong>Componente:</strong> Aplicación de pruebas de software</p>
+            <p><strong>Fecha:</strong> <span id="current-date"></span></p>
+            <p><strong>Referencia:</strong> Bitácoras GA11-220501098-AA1-EV04</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <!-- Introducción -->
+        <section class="section">
+            <h2 class="section-title">Introducción</h2>
+            <p>El presente documento recopila las lecciones aprendidas durante el proceso de verificación de software, basado en el análisis del componente formativo "Aplicación de pruebas de software" y la experiencia práctica adquirida en la implementación de procesos de calidad.</p>
+            
+            <p>Este informe tiene como objetivo documentar los hallazgos, mejores prácticas y áreas de mejora identificadas durante las actividades de verificación, con el fin de establecer un referente para futuros proyectos y optimizar los procesos de aseguramiento de calidad.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Objetivo principal:</strong> Consolidar el conocimiento adquirido durante el proceso de verificación para mejorar continuamente los procedimientos de calidad del software.</p>
+            </div>
+        </section>
+        
+        <!-- Marco de Referencia -->
+        <section class="section">
+            <h2 class="section-title">Marco de Referencia y Buenas Prácticas</h2>
+            <p>Durante el proceso de verificación se aplicaron las siguientes buenas prácticas basadas en marcos de trabajo reconocidos:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>ISO/IEC 25000 (SQuaRE)</h3>
+                    <p>Implementación del modelo de calidad para evaluar características del producto software como funcionalidad, confiabilidad, usabilidad y mantenibilidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>CMMI (Capability Maturity Model Integration)</h3>
+                    <p>Aplicación de niveles de capacidad y madurez para mejorar los procesos organizacionales y garantizar la calidad del producto.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>PSP/TSP (Personal/Team Software Process)</h3>
+                    <p>Utilización de procesos individuales y de equipo para mejorar la productividad, calidad y gestión del tiempo en el desarrollo.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Metodologías Ágiles (Scrum, XP)</h3>
+                    <p>Implementación de principios ágiles para adaptarse a cambios, mejorar la colaboración y entregar valor continuamente.</p>
+                </div>
+            </div>
+            
+            <div class="key-point">
+                <h3 class="subsection-title">Integración de Marcos de Trabajo</h3>
+                <p>La combinación de estos marcos permitió establecer un enfoque integral para la verificación, considerando tanto la calidad del producto como la mejora de los procesos de desarrollo.</p>
+            </div>
+        </section>
+        
+        <!-- Lecciones Aprendidas por Área -->
+        <section class="section">
+            <h2 class="section-title">Lecciones Aprendidas por Área</h2>
+            
+            <h3 class="subsection-title">Planificación de Pruebas</h3>
+            <ul class="lesson-list">
+                <li class="important">La planificación temprana de pruebas reduce significativamente los costos de corrección de defectos.</li>
+                <li>La definición clara de criterios de entrada y salida para cada fase de pruebas mejora la eficiencia del proceso.</li>
+                <li class="warning">No subestimar el tiempo necesario para la preparación del entorno de pruebas puede causar retrasos significativos.</li>
+                <li>La participación de todos los stakeholders en la planificación asegura una comprensión compartida de los objetivos.</li>
+            </ul>
+            
+            <h3 class="subsection-title">Diseño y Ejecución de Pruebas</h3>
+            <ul class="lesson-list">
+                <li>La automatización de pruebas repetitivas libera recursos para pruebas más complejas y exploratorias.</li>
+                <li class="important">La trazabilidad entre requisitos y casos de prueba es fundamental para garantizar una cobertura completa.</li>
+                <li>Las pruebas exploratorias complementan las pruebas basadas en scripts y pueden descubrir defectos inesperados.</li>
+                <li class="warning">La falta de datos de prueba realistas puede llevar a pasar por alto defectos que aparecen en producción.</li>
+            </ul>
+            
+            <h3 class="subsection-title">Gestión de Defectos</h3>
+            <ul class="lesson-list">
+                <li>Un sistema de clasificación de defectos bien definido prioriza eficientemente las correcciones.</li>
+                <li class="important">El análisis de tendencias de defectos ayuda a identificar áreas problemáticas recurrentes en el proceso de desarrollo.</li>
+                <li>La comunicación rápida y clara sobre defectos críticos reduce el tiempo de resolución.</li>
+                <li>El seguimiento de métricas como densidad de defectos y tiempo de resolución permite medir la mejora continua.</li>
+            </ul>
+            
+            <h3 class="subsection-title">Trabajo en Equipo y Comunicación</h3>
+            <ul class="lesson-list">
+                <li>La colaboración estrecha entre desarrolladores y testers mejora la comprensión mutua y la calidad del producto.</li>
+                <li class="important">Las reuniones diarias de sincronización mantienen al equipo alineado y permiten identificar obstáculos rápidamente.</li>
+                <li>La retroalimentación constructiva y oportuna fomenta una cultura de mejora continua.</li>
+                <li class="warning">La falta de comunicación clara sobre cambios en los requisitos puede generar retrabajo y afectar la calidad.</li>
+            </ul>
+        </section>
+        
+        <!-- Evaluación de Comportamientos del Sistema -->
+        <section class="section">
+            <h2 class="section-title">Evaluación de Comportamientos del Sistema</h2>
+            <p>Basado en los requisitos no funcionales del software, se identificaron las siguientes lecciones relacionadas con el comportamiento del sistema:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Rendimiento</h3>
+                    <p>Las pruebas de rendimiento deben realizarse con cargas realistas y en entornos similares a producción para obtener resultados confiables.</p>
+                    <p><strong>Lección:</strong> Incluir pruebas de estrés y carga desde fases tempranas identifica cuellos de botella antes de que sean críticos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Seguridad</h3>
+                    <p>La seguridad no puede ser una consideración tardía; debe integrarse en todas las fases del ciclo de desarrollo.</p>
+                    <p><strong>Lección:</strong> Las revisiones de código enfocadas en seguridad y las pruebas de penetración regulares son esenciales.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Usabilidad</h3>
+                    <p>La experiencia del usuario impacta directamente en la percepción de calidad del software.</p>
+                    <p><strong>Lección:</strong> Involucrar a usuarios reales en pruebas de usabilidad proporciona insights valiosos que los testers profesionales podrían pasar por alto.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Compatibilidad</h3>
+                    <p>La diversidad de dispositivos y navegadores requiere una estrategia de pruebas bien definida.</p>
+                    <p><strong>Lección:</strong> Priorizar las combinaciones más utilizadas por los usuarios finales optimiza el esfuerzo de pruebas.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bitácoras y Procesos Documentados -->
+        <section class="section">
+            <h2 class="section-title">Bitácoras y Procesos Documentados</h2>
+            <p>El análisis de las bitácoras de proceso (GA11-220501098-AA1-EV04) reveló patrones importantes que contribuyeron a las lecciones aprendidas:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Proceso Documentado</th>
+                            <th>Hallazgo Principal</th>
+                            <th>Lección Aprendida</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Planificación de Pruebas</td>
+                            <td>Falta de definición clara de criterios de aceptación</td>
+                            <td>Establecer criterios medibles y acordados antes de iniciar las pruebas</td>
+                        </tr>
+                        <tr>
+                            <td>Ejecución de Pruebas</td>
+                            <td>Dificultad para reproducir algunos defectos</td>
+                            <td>Documentar pasos exactos y condiciones del entorno al reportar defectos</td>
+                        </tr>
+                        <tr>
+                            <td>Gestión de Configuración</td>
+                            <td>Versiones de prueba no sincronizadas con desarrollo</td>
+                            <td>Implementar control estricto de versiones y entornos de prueba</td>
+                        </tr>
+                        <tr>
+                            <td>Reporte de Resultados</td>
+                            <td>Informes demasiado técnicos para stakeholders no técnicos</td>
+                            <td>Adaptar el lenguaje y formato de reportes según la audiencia</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight-box">
+                <p><strong>Insight clave:</strong> La documentación consistente y detallada en las bitácoras permitió identificar patrones recurrentes y áreas de mejora sistemáticas en el proceso de verificación.</p>
+            </div>
+        </section>
+        
+        <!-- Recomendaciones para Futuros Proyectos -->
+        <section class="section">
+            <h2 class="section-title">Recomendaciones para Futuros Proyectos</h2>
+            <p>Basado en las lecciones aprendidas, se recomiendan las siguientes acciones para mejorar los procesos de verificación en proyectos futuros:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Integración Temprana</h3>
+                    <p>Involucrar al equipo de calidad desde las fases iniciales del proyecto para identificar requisitos ambiguos y riesgos potenciales.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Automatización Estratégica</h3>
+                    <p>Priorizar la automatización de pruebas regresivas para funcionalidades críticas, liberando recursos para pruebas exploratorias.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Métricas de Calidad</h3>
+                    <p>Establecer métricas claras de calidad desde el inicio y realizar seguimiento continuo para medir la mejora.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Cultura de Calidad</h3>
+                    <p>Fomentar una cultura donde la calidad sea responsabilidad de todo el equipo, no solo del área de testing.</p>
+                </div>
+            </div>
+            
+            <div class="key-point">
+                <h3 class="subsection-title">Priorización de Mejoras</h3>
+                <p>Se recomienda enfocar los esfuerzos de mejora en las áreas que mostraron mayor impacto en la calidad final del producto según el análisis de lecciones aprendidas:</p>
+                <ol>
+                    <li>Planificación y estimación de pruebas</li>
+                    <li>Comunicación entre equipos de desarrollo y testing</li>
+                    <li>Gestión efectiva de entornos y datos de prueba</li>
+                    <li>Automatización de pruebas regresivas</li>
+                </ol>
+            </div>
+        </section>
+        
+        <!-- Conclusiones -->
+        <section class="section">
+            <h2 class="section-title">Conclusiones</h2>
+            <p>El proceso de verificación de software ha proporcionado valiosas lecciones que permitirán optimizar los procedimientos de calidad en proyectos futuros. La documentación sistemática de estas experiencias constituye un activo organizacional que facilita la mejora continua.</p>
+            
+            <p>Las principales conclusiones derivadas de este análisis son:</p>
+            
+            <ul class="lesson-list">
+                <li class="important">La calidad del software es el resultado de procesos bien definidos y ejecutados, no solo de actividades finales de testing.</li>
+                <li>La colaboración efectiva entre todos los roles del proyecto es fundamental para alcanzar los objetivos de calidad.</li>
+                <li>La adaptación de marcos de trabajo reconocidos a las necesidades específicas del proyecto maximiza su efectividad.</li>
+                <li>El aprendizaje continuo y la reflexión sobre las experiencias son esenciales para la mejora de los procesos de verificación.</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <p>Este informe de lecciones aprendidas servirá como base para refinar las prácticas de verificación de software, con el objetivo final de aumentar la eficiencia de los procesos y la calidad de los productos entregados.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Informe de Lecciones Aprendidas - Proceso de Verificación de Software</p>
+            <p>GA11-220501098-AA2-EV02 | Basado en el componente formativo "Aplicación de pruebas de software"</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Fecha actual
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
